@@ -38,7 +38,7 @@ export function Calculator() {
           </p>
         </div>
 
-        <div className="relative rounded-2xl border-2 border-primary/40 bg-surface p-8 lg:p-12 dot-grid">
+        <div className="relative rounded-2xl border-2 border-primary/40 bg-surface p-6 sm:p-8 lg:p-12 dot-grid">
           <div className="grid lg:grid-cols-[1fr_360px] gap-10 lg:gap-14 items-center">
             {/* Inputs */}
             <div className="space-y-9">
@@ -80,7 +80,7 @@ export function Calculator() {
                     <button
                       key={g}
                       onClick={() => setGoal(g)}
-                      className={`py-2.5 text-[13px] border rounded-md transition-colors ${
+                      className={`py-2.5 text-[11px] sm:text-[13px] border rounded-md transition-colors ${
                         goal === g ? "bg-primary text-primary-foreground border-primary" : "hairline hover:bg-muted"
                       }`}
                     >
@@ -92,10 +92,10 @@ export function Calculator() {
             </div>
 
             {/* Result */}
-            <div className="relative border-l hairline pl-8 lg:pl-10">
+            <div className="relative border-t lg:border-t-0 lg:border-l hairline pt-8 lg:pt-0 lg:pl-10">
               <div className="micro-label">Ton TDEE</div>
               <div className="mt-3 flex items-baseline gap-2">
-                <span className="tabular text-6xl lg:text-7xl font-medium tracking-tight">{tdee}</span>
+                <span className="tabular text-5xl lg:text-7xl font-medium tracking-tight">{tdee}</span>
                 <span className="text-sm uppercase tracking-[0.2em] text-muted-foreground">kcal/j</span>
               </div>
 

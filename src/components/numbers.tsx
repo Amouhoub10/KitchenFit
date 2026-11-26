@@ -11,9 +11,9 @@ const testimonials = [
 
 export function Numbers() {
   const { ref, inView } = useInView<HTMLDivElement>();
-  const meals = useCountUp(2400, { duration: 1600, start: inView });
+  const meals = useCountUp(8, { duration: 1600, start: inView });
   const sat = useCountUp(98, { duration: 1600, start: inView });
-  const hrs = useCountUp(24, { duration: 1400, start: inView });
+  const hrs = useCountUp(30, { duration: 1400, start: inView });
 
   return (
     <section ref={ref} className="relative bg-primary text-primary-foreground py-24 lg:py-32 overflow-hidden">
@@ -21,9 +21,9 @@ export function Numbers() {
         <div className="micro-label !text-primary-foreground/60">La preuve par les chiffres</div>
 
         <div className="mt-12 grid sm:grid-cols-3 gap-12 lg:gap-6">
-          <Stat value={`+${meals.toLocaleString("fr-FR")}`} label="repas livrés" />
+          <Stat value={`+${meals.toLocaleString("fr-FR")}`} label="plats preparés" />
           <Stat value={`${sat}%`} label="clients satisfaits" />
-          <Stat value={`${hrs}h`} label="délai de livraison" />
+          <Stat value={`${hrs}min`} label="en moyenne" />
         </div>
       </div>
 

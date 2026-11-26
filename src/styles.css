@@ -94,7 +94,16 @@
 
 @layer base {
   html {
+    scroll-padding-top: 4.5rem;
+    scroll-behavior: smooth;
     transition: background-color 300ms ease, color 300ms ease;
+  }
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
   }
   * { border-color: var(--color-border); }
   body {
@@ -191,13 +200,21 @@
   .ghost-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.95rem 1.6rem;
+    gap: 0.5rem;
+    padding: 0.8rem 1.3rem;
     border: 1px solid currentColor;
     border-radius: 999px;
-    font-size: 14px;
+    font-size: 13px;
     letter-spacing: 0.04em;
     transition: background-color 250ms ease, color 250ms ease, transform 250ms ease;
+    white-space: nowrap;
+  }
+  @media (min-width: 640px) {
+    .ghost-btn {
+      padding: 0.95rem 1.6rem;
+      font-size: 14px;
+      gap: 0.6rem;
+    }
   }
   .ghost-btn:hover { background: var(--color-primary); color: var(--color-primary-foreground); transform: translateY(-1px); }
 
@@ -213,5 +230,58 @@
     border-radius: 999px;
     background: color-mix(in oklab, var(--color-background) 70%, transparent);
     backdrop-filter: blur(8px);
+  }
+
+  .custom-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 2rem;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .custom-range:focus-visible {
+    outline: none;
+  }
+
+  .custom-range::-webkit-slider-runnable-track {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-primary) 16%, var(--color-background));
+    border: 1px solid var(--color-hairline);
+  }
+
+  .custom-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: -0.35rem;
+    border-radius: 999px;
+    border: 2px solid var(--color-background);
+    background: var(--color-accent);
+    box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-accent) 18%, transparent);
+  }
+
+  .custom-range::-moz-range-track {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-primary) 16%, var(--color-background));
+    border: 1px solid var(--color-hairline);
+  }
+
+  .custom-range::-moz-range-thumb {
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 999px;
+    border: 2px solid var(--color-background);
+    background: var(--color-accent);
+    box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-accent) 18%, transparent);
+  }
+
+  @keyframes loading {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
   }
 }
