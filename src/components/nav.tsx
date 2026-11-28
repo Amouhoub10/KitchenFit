@@ -1,6 +1,7 @@
+
+import { ThemeToggle } from "./theme-provider";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { ThemeToggle } from "./theme-provider";
 import logo from "@/assets/logo.jpg";
 
 type NavProps = {
@@ -11,7 +12,7 @@ type NavProps = {
 const links = [
   { label: "Programmes", href: "#programmes" },
   { label: "Repas", href: "#repas" },
-  { label: "Commande sur mesure", href: "/custom-order" },
+  { label: "Customized Order", href: "/custom-order" },
   { label: "Calculateur", href: "#calculateur" },
   { label: "Livraison", href: "#livraison" },
 ];
@@ -47,57 +48,63 @@ export function Nav({ pathname, navigate }: NavProps) {
       return;
     }
 
-    const target = document.querySelector(href);
-    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const el = document.querySelector(href);
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "border-b hairline bg-background/70 backdrop-blur-xl" : "border-b border-transparent"
-      }`}
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "backdrop-blur-xl bg-background/70 border-b hairline" : "border-b border-transparent"
+        }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 px-6 lg:px-10">
-        <a href="/" className="shrink-0" onClick={(event) => { event.preventDefault(); handleNavClick("/"); }}>
-          <img src={logo} alt="KitchenFit" className="h-10 w-10 rounded-full border-2 border-primary object-cover" />
+      <div className="mx-auto max-w-[1400px] px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
+        <a
+          href="/"
+          className="shrink-0 flex items-center"
+          onClick={(event) => {
+            event.preventDefault();
+            setMenuOpen(false);
+            navigate("/");
+          }}
+        >
+          <img src={logo} alt="KitchenFit" className="h-10 w-10 rounded-full object-cover border-2 border-primary" />
         </a>
 
-        <nav className="hidden flex-1 items-center justify-center gap-9 text-[13px] text-muted-foreground md:flex">
-          {links.map((link) => (
+        <nav className="hidden md:flex items-center justify-center gap-9 text-[13px] text-muted-foreground flex-1">
+          {links.map((l) => (
             <a
-              key={link.href}
-              href={link.href}
-              onClick={(event) => {
-                event.preventDefault();
-                handleNavClick(link.href);
+              key={l.href}
+              href={l.href}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick(l.href);
               }}
-              aria-current={pathname === "/custom-order" && link.href === "/custom-order" ? "page" : undefined}
-              className="whitespace-nowrap transition-colors hover:text-foreground"
+              className="hover:text-foreground transition-colors whitespace-nowrap"
             >
-              {link.label}
+              {l.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <ThemeToggle />
           <a
-            href="/custom-order"
-            onClick={(event) => {
-              event.preventDefault();
-              handleNavClick("/custom-order");
+            href="#repas"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick("#programmes");
             }}
-            className="hidden items-center gap-2 rounded-full border border-primary px-4 py-2 text-[13px] text-foreground transition-colors hover:bg-primary hover:text-primary-foreground sm:inline-flex"
+            className="hidden sm:inline-flex ghost-btn text-foreground !py-2 !px-4 text-[13px]"
           >
-            Commander sur mesure
+            Commander
             <span aria-hidden>→</span>
           </a>
           <button
             type="button"
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            onClick={() => setMenuOpen((current) => !current)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border hairline text-foreground transition-colors hover:bg-muted md:hidden"
+            onClick={() => setMenuOpen((o) => !o)}
+            className="md:hidden flex h-10 w-10 items-center justify-center rounded-full border hairline text-foreground hover:bg-muted transition-colors"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -105,33 +112,32 @@ export function Nav({ pathname, navigate }: NavProps) {
       </div>
 
       <div
-        className={`fixed inset-x-0 top-16 z-40 border-b hairline bg-background/95 backdrop-blur-xl transition-all duration-300 md:hidden ${
-          menuOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
-        }`}
+        className={`md:hidden fixed inset-x-0 top-16 z-40 border-b hairline bg-background/95 backdrop-blur-xl transition-all duration-300 ${menuOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-2 pointer-events-none"
+          }`}
       >
-        <nav className="mx-auto flex max-w-[1400px] flex-col gap-1 px-6 py-4">
-          {links.map((link) => (
+        <nav className="mx-auto max-w-[1400px] px-6 py-4 flex flex-col gap-1">
+          {links.map((l) => (
             <a
-              key={link.href}
-              href={link.href}
-              onClick={(event) => {
-                event.preventDefault();
-                handleNavClick(link.href);
+              key={l.href}
+              href={l.href}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick(l.href);
               }}
-              className="rounded-lg px-3 py-3 text-[15px] text-foreground transition-colors hover:bg-muted"
+              className="rounded-lg px-3 py-3 text-[15px] text-foreground hover:bg-muted transition-colors"
             >
-              {link.label}
+              {l.label}
             </a>
           ))}
           <a
-            href="/custom-order"
-            onClick={(event) => {
-              event.preventDefault();
-              handleNavClick("/custom-order");
+            href="#repas"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick("#repas");
             }}
-            className="mt-2 justify-center rounded-full border border-primary bg-primary px-4 py-3 text-center text-primary-foreground transition-colors hover:opacity-95"
+            className="mt-2 ghost-btn justify-center bg-primary text-primary-foreground border-primary !py-3"
           >
-            Commander sur mesure
+            Commander
             <span aria-hidden>→</span>
           </a>
         </nav>

@@ -72,10 +72,14 @@ export function Footer() {
       </div>
 
       <div className="mt-16 border-t hairline pt-6">
-        <div className="mx-auto max-w-full px-6 lg:px-10 flex items-center justify-center text-center text-[12px] text-muted-foreground">
-          <div className="flex flex-wrap justify-center items-center gap-1">
-            <span>© {new Date().getFullYear()} KitchenFit</span>
+        <div className="mx-auto max-w-[1400px] px-6 lg:px-10 flex flex-wrap items-center justify-between gap-4 text-[12px] text-muted-foreground">
+          <div className="flex flex-wrap gap-5">
+            <span>© {new Date().getFullYear()} KitchenFit </span>
             <span>Tous droits réservés</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="micro-label">Thème</span>
+            <ThemeToggle />
           </div>
         </div>
       </div>

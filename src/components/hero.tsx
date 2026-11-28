@@ -1,72 +1,38 @@
 import { useEffect, useRef, useState } from "react";
-import salmonImg from "@/assets/Menu/Salmon.jpg";
-import pouletImg from "@/assets/Menu/PouletGrille.jpg";
-import bolognaiseImg from "@/assets/Menu/bolognaise.jpg";
-import gambaImg from "@/assets/Menu/Gamba.jpg";
-import falafelImg from "@/assets/Menu/Falafel.jpg";
-import cremeDeRizImg from "@/assets/Menu/cremeDeRiz.jpg";
+import heroImg from "@/assets/hero-salmon.jpg";
+import beefImg from "@/assets/meal-beef.jpg";
+import bowlImg from "@/assets/meal-bowl.jpg";
+import chickenImg from "@/assets/meal-chicken.jpg";
 import { useCountUp } from "./use-count-up";
 
 const HERO_ITEMS = [
   {
-    id: "01",
-    img: salmonImg,
-    title: "Saumon grillé",
-    price: 95,
-    description:
-      "Saumon grillé à la perfection, accompagné de pommes de terre grillées, légumes frais et sauce crémeuse à l’ail et aux herbes.",
-    macros: { kcal: 680, p: 48, c: 60, f: 28 },
+    id: "014",
+    img: heroImg,
+    title: "Saumon grille, riz sauvage",
+    macros: { kcal: 487, p: 42, c: 38, f: 14 },
   },
   {
-    id: "02",
-    img: pouletImg,
-    title: "Poulet grillé",
-    price: 65,
-    description: "Blanc de poulet mariné grillé à la perfection, accompagné de riz complet, légumes frais et sauce maison.",
-    macros: { kcal: 470, p: 42, c: 45, f: 12 },
+    id: "021",
+    img: beefImg,
+    title: "Boeuf epice, patates douces",
+    macros: { kcal: 512, p: 48, c: 45, f: 16 },
   },
   {
-    id: "03",
-    img: bolognaiseImg,
-    title: "Penne bolognaise",
-    price: 85,
-    description:
-      "Viande hachée mijotée dans une sauce tomate maison aux herbes, accompagnée de légumes frais grillés.",
-    macros: { kcal: 570, p: 44, c: 58, f: 16 },
+    id: "033",
+    img: bowlImg,
+    title: "Poke bowl vegetarien",
+    macros: { kcal: 420, p: 22, c: 55, f: 12 },
   },
   {
-    id: "04",
-    img: gambaImg,
-    title: "Gambas sauce blanche",
-    price: 95,
-    description:
-      "Gambas sautées à la perfection, nappées d’une sauce blanche onctueuse faite maison, accompagnées de purée de pommes de terre et de légumes frais croquants.",
-    macros: { kcal: 580, p: 42, c: 40, f: 24 },
-  },
-  {
-    id: "05",
-    img: falafelImg,
-    title: "Falafel au four",
-    price: 75,
-    description:
-      "Falafels au four croustillants à base de pois chiches et d’herbes, accompagnés de frites de pomme de terre au four et de légumes frais.",
-    macros: { kcal: 520, p: 32, c: 58, f: 20 },
-  },
-  {
-    id: "06",
-    img: cremeDeRizImg,
-    title: "Crème de riz ultra gourmand",
-    price: 45,
-    description: "Crème de riz onctueuse, riche en glucides complexes pour une énergie durable et des performances optimales.",
-    macros: { kcal: 420, p: 22, c: 65, f: 10 },
+    id: "008",
+    img: chickenImg,
+    title: "Poulet roti, quinoa",
+    macros: { kcal: 450, p: 45, c: 35, f: 11 },
   },
 ];
 
-type HeroProps = {
-  onOpenCustomOrder?: () => void;
-};
-
-export function Hero({ onOpenCustomOrder }: HeroProps) {
+export function Hero({ onOpenCustomOrder }: { onOpenCustomOrder?: () => void }) {
   const imgRef = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -103,10 +69,10 @@ export function Hero({ onOpenCustomOrder }: HeroProps) {
       <div className="relative grid min-h-[calc(100svh-4rem)] lg:grid-cols-[55fr_45fr]">
         <div
           ref={imgRef}
-          className="relative min-h-[45svh] overflow-hidden grain sm:min-h-[55svh] lg:min-h-full lg:border-r hairline"
+          className="relative grain overflow-hidden lg:min-h-full lg:border-r hairline min-h-[45svh] sm:min-h-[55svh]"
         >
           <div
-            className="absolute inset-0 -bottom-[10%] -top-[10%] will-change-transform"
+            className="absolute inset-0 -top-[10%] -bottom-[10%] will-change-transform"
             style={{ transform: `translate3d(0, ${offset}px, 0)` }}
           >
             {HERO_ITEMS.map((item, idx) => (
@@ -124,7 +90,7 @@ export function Hero({ onOpenCustomOrder }: HeroProps) {
           <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/10 to-transparent lg:hidden" />
           <div className="absolute left-6 top-6 chip text-foreground transition-all duration-500 lg:left-8 lg:top-8">
             <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-            Plat {activeItem.id} · {activeItem.title} · {activeItem.price} DH
+            Plat {activeItem.id} · {activeItem.title}
           </div>
         </div>
 
@@ -139,16 +105,17 @@ export function Hero({ onOpenCustomOrder }: HeroProps) {
             </h1>
 
             <p className="mt-8 max-w-[36ch] text-[15px] leading-relaxed text-muted-foreground text-pretty lg:text-[17px]">
-              Tes macros, nos recettes. Cuisine fraiche, livree en 24h. Prete en 3 minutes.
+              Tes macros, nos recettes. Cuisines frais, scelles sous vide, livres en 24h. Prets en 3 minutes.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="/custom-order"
                 onClick={(event) => {
-                  if (!onOpenCustomOrder) return;
-                  event.preventDefault();
-                  onOpenCustomOrder();
+                  if (onOpenCustomOrder) {
+                    event.preventDefault();
+                    onOpenCustomOrder();
+                  }
                 }}
                 className="chip !border-primary/25 !bg-primary/10 !px-4 !py-2 text-foreground transition-transform duration-300 hover:-translate-y-0.5 hover:!bg-primary/16"
               >
@@ -157,7 +124,7 @@ export function Hero({ onOpenCustomOrder }: HeroProps) {
               </a>
             </div>
 
-            <div className="mt-10 border-b border-t hairline py-5">
+            <div className="mt-10 border-t border-b hairline py-5">
               <div className="micro-label mb-3">Profil nutritionnel · par repas</div>
               <div className="tabular flex flex-wrap items-baseline gap-x-7 gap-y-2">
                 <Stat label="kcal" value={kcal} big />
@@ -178,9 +145,10 @@ export function Hero({ onOpenCustomOrder }: HeroProps) {
               <a
                 href="/custom-order"
                 onClick={(event) => {
-                  if (!onOpenCustomOrder) return;
-                  event.preventDefault();
-                  onOpenCustomOrder();
+                  if (onOpenCustomOrder) {
+                    event.preventDefault();
+                    onOpenCustomOrder();
+                  }
                 }}
                 className="ghost-btn border-primary/25 text-foreground hover:bg-primary hover:text-primary-foreground"
               >
